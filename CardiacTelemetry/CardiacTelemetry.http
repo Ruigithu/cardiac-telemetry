@@ -1,0 +1,34 @@
+﻿@host = http://localhost:5000
+
+### 提交一条遥测数据
+POST {{host}}/api/telemetry
+Content-Type: application/json
+
+{
+  "deviceId": "DEV-001",
+  "patientId": "PAT-1001",
+  "recordedAt": "2026-08-25T10:30:00Z",
+  "heartRate": 72,
+  "batteryPercentage": 88,
+  "alertType": null
+}
+
+### 查询全部
+GET {{host}}/api/telemetry
+
+### 按 id 查询（把 id 换成上面返回的那个）
+GET {{host}}/api/telemetry/3e8cfda5-e089-4ece-b366-abf03cd99322
+
+
+### 通过 Kafka 摄取数据
+POST {{host}}/api/telemetry/ingest
+Content-Type: application/json
+
+{
+  "deviceId": "DEV-001",
+  "patientId": "PAT-1001",
+  "recordedAt": "2026-08-25T10:30:00Z",
+  "heartRate": 72,
+  "batteryPercentage": 88,
+  "alertType": null
+}
